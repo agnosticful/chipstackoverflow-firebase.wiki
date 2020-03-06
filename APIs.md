@@ -1,3 +1,21 @@
+## Creating an answer to a post
+
+Create a Firestore document to `/posts/{postId}/answers/{answerId}`.
+
+### Restriction
+
+- Needs to be authenticated
+
+### Data
+
+| Key | Type | Conditions |
+| --- | --- | --- |
+| `post` | Reference | It must point to the parent document (`/posts/{postId}`). |
+| `user` | Reference | It must point to the request user itself (`/users/{userId}`). |
+| `body` | String | It needs to be more than or equal 8 character length and less than 65536 character length. |
+| `likes` | Integer | It must be `0`. |
+| `dislikes` | Integer | It must be `0`. |
+
 ## Putting a like or dislike to an answer or comment
 
 Create a Firestore document to `/users/{userId}/reactions/{reactionId}`.
