@@ -1,3 +1,7 @@
+- [Creating an answer to a post](https://github.com/agnosticful/chipstackoverflow-firebase/wiki/APIs#creating-an-answer-to-a-post)
+- [Putting a like or dislike to an answer or comment](https://github.com/agnosticful/chipstackoverflow-firebase/wiki/APIs/_edit#putting-a-like-or-dislike-to-an-answer-or-comment)
+- [Undo a like or dislike to an answer or comment](https://github.com/agnosticful/chipstackoverflow-firebase/wiki/APIs/_edit#undo-a-like-or-dislike-to-an-answer-or-comment)
+
 ## Creating an answer to a post
 
 Create a Firestore document to `/posts/{postId}/answers/{answerId}`.
