@@ -1,6 +1,8 @@
 - [Creating an answer to a post](https://github.com/agnosticful/chipstackoverflow-firebase/wiki/APIs#creating-an-answer-to-a-post)
-- [Putting a like or dislike to an answer or comment](https://github.com/agnosticful/chipstackoverflow-firebase/wiki/APIs/_edit#putting-a-like-or-dislike-to-an-answer-or-comment)
-- [Undo a like or dislike to an answer or comment](https://github.com/agnosticful/chipstackoverflow-firebase/wiki/APIs/_edit#undo-a-like-or-dislike-to-an-answer-or-comment)
+- [Like or dislike an answer](#like-or-dislike-an-answer)
+- [Undo like or dislike an answer](#undo-like-or-dislike-an-answer)
+- [Like or dislike a comment](#like-or-dislike-a-comment)
+- [Undo like or dislike a comment](#undo-like-or-dislike-a-comment)
 
 ## Creating an answer to a post
 
@@ -20,27 +22,50 @@ Create a Firestore document to `/posts/{postId}/answers/{answerId}`.
 | `likes` | Integer | It must be `0`. |
 | `dislikes` | Integer | It must be `0`. |
 
-## Putting a like or dislike to an answer or comment
+## Like or dislike an answer
 
-Create a Firestore document to `/users/{userId}/reactions/{reactionId}`.
+Create a Firestore document to `/posts/{postId}/answers/{answerId}/reactions/{auth.uid}`.
 
 ### Restriction
 
 - Needs to be authenticated
-- Be allowed doing of the request user itself
 
 ### Data
 
 | Key | Type | Conditions |
 | --- | --- | --- |
-| `to` | Reference | It must point to `/posts/{postId}/answers/{answerId}` or `/posts/{postId}/comments/{commentId}`. The document that the reference points to needs to exists. |
+| `answer` | Reference | It must point to `/posts/{postId}/answers/{answerId}`. The document that the reference points to needs to exists. |
+| `user` | Reference | It must point to `/users/{auth.uid}`. |
 | `type` | `"LIKE"` or `"DISLIKE"` | `"LIKE"` to like or `"DISLIKE"` to dislike. |
 
-## Undo a like or dislike to an answer or comment
+## Undo like or dislike an answer
 
-Delete a Firestore document at `/users/{userId}/reactions/{reactionId}`.
+Delete the Firestore document at `/posts/{postId}/answers/{answerId}/reactions/{auth.uid}`.
 
 ### Restriction
 
 - Needs to be authenticated
-- Be allowed doing of the request user itself
+
+## Like or dislike a comment
+
+Create a Firestore document to `/posts/{postId}/answers/{answerId}/comments/{commentId}/reactions/{auth.uid}`.
+
+### Restriction
+
+- Needs to be authenticated
+
+### Data
+
+| Key | Type | Conditions |
+| --- | --- | --- |
+| `comment` | Reference | It must point to `/posts/{postId}/answers/{answerId}/comments/{commentId}`. The document that the reference points to needs to exists. |
+| `user` | Reference | It must point to `/users/{auth.uid}`. |
+| `type` | `"LIKE"` or `"DISLIKE"` | `"LIKE"` to like or `"DISLIKE"` to dislike. |
+
+## Undo like or dislike a comment
+
+Delete the Firestore document at `/posts/{postId}/answers/{answerId}/comments/{commentId}/reactions/{auth.uid}`.
+
+### Restriction
+
+- Needs to be authenticated
