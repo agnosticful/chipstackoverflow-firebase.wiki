@@ -1,6 +1,9 @@
+- [Get post(s)](#get-posts)
 - [Create a post](#create-a-post)
+- [Get answer(s)](#get-answers)
 - [Create an answer to a post](#create-an-answer-to-a-post)
 - [Delete an answer from a post](#delete-an-answer-from-a-post)
+- [Get comment(s)](#get-comments)
 - [Create a comment to an answer](#create-a-comment-to-an-answer)
 - [Delete a comment from an answer](delete-a-comment-from-an-answer)
 - [Like or dislike an answer](#like-or-dislike-an-answer)
@@ -8,7 +11,15 @@
 - [Like or dislike a comment](#like-or-dislike-a-comment)
 - [Undo like or dislike a comment](#undo-like-or-dislike-a-comment)
 
+## Get post(s)
+
+TBD
+
 ## Create a post
+
+TBD
+
+## Get answer(s)
 
 TBD
 
@@ -39,6 +50,10 @@ Delete a Firestore document at `/posts/{postId}/answers/{answerId}`.
 
 - Needs to be authenticated
 - The target answer's `user` is the request user
+
+## Get comment(s)
+
+TBD
 
 ## Create a comment to an answer
 
