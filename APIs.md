@@ -1,4 +1,5 @@
-- [Creating an answer to a post](https://github.com/agnosticful/chipstackoverflow-firebase/wiki/APIs#creating-an-answer-to-a-post)
+- [Creating an answer to a post](#creating-an-answer-to-a-post)
+- [Creating a comment to an answer](#creating-a-comment-to-an-answer)
 - [Like or dislike an answer](#like-or-dislike-an-answer)
 - [Undo like or dislike an answer](#undo-like-or-dislike-an-answer)
 - [Like or dislike a comment](#like-or-dislike-a-comment)
