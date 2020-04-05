@@ -5,6 +5,10 @@
 - [Like or dislike a comment](#like-or-dislike-a-comment)
 - [Undo like or dislike a comment](#undo-like-or-dislike-a-comment)
 
+## Create a post
+
+TBD
+
 ## Creating an answer to a post
 
 Create a Firestore document to `/posts/{postId}/answers/{answerId}`.
