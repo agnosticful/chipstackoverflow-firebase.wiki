@@ -1,3 +1,4 @@
+- [Create a post](#create-a-post)
 - [Creating an answer to a post](#creating-an-answer-to-a-post)
 - [Creating a comment to an answer](#creating-a-comment-to-an-answer)
 - [Like or dislike an answer](#like-or-dislike-an-answer)
