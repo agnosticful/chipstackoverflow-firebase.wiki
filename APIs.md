@@ -6,10 +6,10 @@
 - [Get comment(s)](#get-comments)
 - [Create a comment to an answer](#create-a-comment-to-an-answer)
 - [Delete a comment from an answer](delete-a-comment-from-an-answer)
-- [Check if liked/disliked to an answer](#check-if-likeddisliked-to-an-answer)
+- [Check if liked/disliked an answer](#check-if-likeddisliked-an-answer)
 - [Like or dislike an answer](#like-or-dislike-an-answer)
 - [Undo like or dislike an answer](#undo-like-or-dislike-an-answer)
-- [Check if liked/disliked to a comment](#check-if-likeddisliked-to-a-comment)
+- [Check if liked/disliked a comment](#check-if-likeddisliked-a-comment)
 - [Like or dislike a comment](#like-or-dislike-a-comment)
 - [Undo like or dislike a comment](#undo-like-or-dislike-a-comment)
 
@@ -85,7 +85,7 @@ Delete a Firestore document at `/posts/{postId}/answers/{answerId}/comments/{com
 - Needs to be authenticated
 - The target comment's `user` is the request user
 
-## Check if liked/disliked to an answer
+## Check if liked/disliked an answer
 
 TBD
 
@@ -113,9 +113,32 @@ Delete the Firestore document at `/posts/{postId}/answers/{answerId}/reactions/{
 
 - Needs to be authenticated
 
-## Check if liked/disliked to a comment
+## Check if liked/disliked a comment
 
-TBD
+```js
+app
+  .firestore()
+  .collection("posts")
+  .doc(post.id)
+  .collection("answers")
+  .doc(answer.id)
+  .collection("comments")
+  .doc(comment.id)
+  .collection("reactions")
+  .doc(user.id)
+  .get();
+```
+
+### Restriction
+
+- Needs to be authenticated
+
+### Data
+
+| Key | Type | Conditions |
+| --- | --- | --- |
+| `user` | Reference | The user who liked/disliked the comment. It should point the request user. |
+| `type` | `"LIKE"` or `"DISLIKE"` | `"LIKE"` to like or `"DISLIKE"` to dislike. |
 
 ## Like or dislike a comment
 
