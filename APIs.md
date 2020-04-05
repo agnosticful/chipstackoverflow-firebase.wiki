@@ -3,7 +3,6 @@
 - [Deleting an answer from a post](#deleting-an-answer-from-a-post)
 - [Creating a comment to an answer](#creating-a-comment-to-an-answer)
 - [Deleting a comment from an answer](deleting-a-comment-from-an-answer)
-- [Deleting an answer from a post](#deleting-an-answer-from-a-post)
 - [Like or dislike an answer](#like-or-dislike-an-answer)
 - [Undo like or dislike an answer](#undo-like-or-dislike-an-answer)
 - [Like or dislike a comment](#like-or-dislike-a-comment)
