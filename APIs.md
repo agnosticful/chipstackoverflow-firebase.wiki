@@ -1,8 +1,8 @@
 - [Create a post](#create-a-post)
-- [Creating an answer to a post](#creating-an-answer-to-a-post)
-- [Deleting an answer from a post](#deleting-an-answer-from-a-post)
-- [Creating a comment to an answer](#creating-a-comment-to-an-answer)
-- [Deleting a comment from an answer](deleting-a-comment-from-an-answer)
+- [Create an answer to a post](#create-an-answer-to-a-post)
+- [Delete an answer from a post](#delete-an-answer-from-a-post)
+- [Create a comment to an answer](#create-a-comment-to-an-answer)
+- [Delete a comment from an answer](delete-a-comment-from-an-answer)
 - [Like or dislike an answer](#like-or-dislike-an-answer)
 - [Undo like or dislike an answer](#undo-like-or-dislike-an-answer)
 - [Like or dislike a comment](#like-or-dislike-a-comment)
@@ -12,7 +12,7 @@
 
 TBD
 
-## Creating an answer to a post
+## Create an answer to a post
 
 Create a Firestore document to `/posts/{postId}/answers/{answerId}`.
 
@@ -31,7 +31,7 @@ Create a Firestore document to `/posts/{postId}/answers/{answerId}`.
 | `dislikes` | Integer | It must be `0`. |
 | `createdAt`| Timestamp | It must be `FieldValue.serverTimestamp()` |
 
-## Deleting an answer from a post
+## Delete an answer from a post
 
 Delete a Firestore document at `/posts/{postId}/answers/{answerId}`.
 
@@ -40,7 +40,7 @@ Delete a Firestore document at `/posts/{postId}/answers/{answerId}`.
 - Needs to be authenticated
 - The target answer's `user` is the request user
 
-## Creating a comment to an answer
+## Create a comment to an answer
 
 Create a Firestore document to `/posts/{postId}/answers/{answerId}/comments/{commentId}`.
 
@@ -59,7 +59,7 @@ Create a Firestore document to `/posts/{postId}/answers/{answerId}/comments/{com
 | `dislikes` | Integer | It must be `0`. |
 | `createdAt`| Timestamp | It must be `FieldValue.serverTimestamp()` |
 
-## Deleting a comment from an answer
+## Delete a comment from an answer
 
 Delete a Firestore document at `/posts/{postId}/answers/{answerId}/comments/{commentId}`.
 
