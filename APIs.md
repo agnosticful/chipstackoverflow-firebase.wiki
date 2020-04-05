@@ -23,6 +23,25 @@ Create a Firestore document to `/posts/{postId}/answers/{answerId}`.
 | `dislikes` | Integer | It must be `0`. |
 | `createdAt`| Timestamp | It must be `FieldValue.serverTimestamp()` |
 
+## Creating a comment to an answer
+
+Create a Firestore document to `/posts/{postId}/answers/{answerId}/comments/{commentId}`.
+
+### Restriction
+
+- Needs to be authenticated
+
+### Data
+
+| Key | Type | Conditions |
+| --- | --- | --- |
+| `answer` | Reference | It must point to the parent document (`/posts/{postId}/answers/{answerId}`). |
+| `user` | Reference | It must point to the request user itself (`/users/{userId}`). |
+| `body` | String | It needs to be more than or equal 8 character length and less than 65536 character length. |
+| `likes` | Integer | It must be `0`. |
+| `dislikes` | Integer | It must be `0`. |
+| `createdAt`| Timestamp | It must be `FieldValue.serverTimestamp()` |
+
 ## Like or dislike an answer
 
 Create a Firestore document to `/posts/{postId}/answers/{answerId}/reactions/{auth.uid}`.
