@@ -6,8 +6,10 @@
 - [Get comment(s)](#get-comments)
 - [Create a comment to an answer](#create-a-comment-to-an-answer)
 - [Delete a comment from an answer](delete-a-comment-from-an-answer)
+- [Check if liked/disliked to an answer](#check-if-likeddisliked-to-an-answer)
 - [Like or dislike an answer](#like-or-dislike-an-answer)
 - [Undo like or dislike an answer](#undo-like-or-dislike-an-answer)
+- [Check if liked/disliked to a comment](#check-if-likeddisliked-to-a-comment)
 - [Like or dislike a comment](#like-or-dislike-a-comment)
 - [Undo like or dislike a comment](#undo-like-or-dislike-a-comment)
 
@@ -83,6 +85,10 @@ Delete a Firestore document at `/posts/{postId}/answers/{answerId}/comments/{com
 - Needs to be authenticated
 - The target comment's `user` is the request user
 
+## Check if liked/disliked to an answer
+
+TBD
+
 ## Like or dislike an answer
 
 Create a Firestore document to `/posts/{postId}/answers/{answerId}/reactions/{auth.uid}`.
@@ -106,6 +112,10 @@ Delete the Firestore document at `/posts/{postId}/answers/{answerId}/reactions/{
 ### Restriction
 
 - Needs to be authenticated
+
+## Check if liked/disliked to a comment
+
+TBD
 
 ## Like or dislike a comment
 
